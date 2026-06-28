@@ -4,9 +4,11 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, Phone, ArrowRight } from "lucide-react";
+import { useDemoModal } from "@/components/DemoModalContext";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
+  const { openModal } = useDemoModal();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -160,7 +162,7 @@ export default function Navbar() {
             <Phone size={16} fill="currentColor" />
             <span>+91 62812 88314</span>
           </a>
-          <Link href="/contact" className={styles.demoBtn}>
+          <Link href="#" onClick={(e) => { e.preventDefault(); openModal(); }} className={styles.demoBtn}>
             <span>Book a Demo</span>
             <ArrowRight size={16} />
           </Link>
@@ -266,9 +268,13 @@ export default function Navbar() {
               <span>+91 62812 88314</span>
             </a>
             <Link
-              href="/contact"
+              href="#"
               className={styles.demoBtn}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                openModal();
+              }}
             >
               <span>Book a Demo</span>
               <ArrowRight size={16} />

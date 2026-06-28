@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { GraduationCap, BookOpen, Pill, Activity, Layers, Code, ArrowLeft, Check, Phone, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BookDemoTrigger from "@/components/BookDemoTrigger";
 import { solutionsData } from "@/data";
 import styles from "./SolutionPage.module.css";
 
@@ -127,10 +128,10 @@ export default async function SolutionDetailPage({ params }: PageProps) {
                 <Phone size={18} fill="currentColor" />
                 <span>Call +91 62812 88314</span>
               </a>
-              <Link href="/contact" className={styles.demoBtn}>
+              <BookDemoTrigger serviceName={solution.title} className={styles.demoBtn}>
                 <span>Book a Demo</span>
                 <ArrowRight size={18} />
-              </Link>
+              </BookDemoTrigger>
             </div>
           </div>
         </div>

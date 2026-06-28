@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DemoModalProvider } from "@/components/DemoModalContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,7 +34,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {children}
+        <DemoModalProvider>
+          {children}
+        </DemoModalProvider>
       </body>
     </html>
   );

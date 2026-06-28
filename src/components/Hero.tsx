@@ -3,9 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { Star, ArrowRight, Play, Smile, Shield, Headphones, Cloud, TrendingUp } from "lucide-react";
+import { useDemoModal } from "@/components/DemoModalContext";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
+  const { openModal } = useDemoModal();
   return (
     <section className={styles.hero}>
       {/* Background glowing decorations */}
@@ -35,7 +37,7 @@ export default function Hero() {
               <span>Explore Solutions</span>
               <ArrowRight size={18} />
             </Link>
-            <Link href="#contact" className={styles.demoBtn}>
+            <Link href="#" onClick={(e) => { e.preventDefault(); openModal(); }} className={styles.demoBtn}>
               <Play size={16} fill="currentColor" />
               <span>Book a Demo</span>
             </Link>

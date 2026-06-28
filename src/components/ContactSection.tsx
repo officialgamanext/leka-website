@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, CheckCircle, Send } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle, Send, Loader2 } from "lucide-react";
 import styles from "./ContactSection.module.css";
 
 export default function ContactSection() {
@@ -12,7 +12,9 @@ export default function ContactSection() {
     businessType: "cafe",
     message: "",
   });
+  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -22,18 +24,37 @@ export default function ContactSection() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate API request
-    setSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      businessType: "cafe",
-      message: "",
-    });
-    setTimeout(() => setSubmitted(false), 5000);
+    setLoading(true);
+    setErrorMsg("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          businessType: "cafe",
+          message: "",
+        });
+        setTimeout(() => setSubmitted(false), 7000);
+      } else {
+        const data = await response.json();
+        setErrorMsg(data.error || "Failed to submit inquiry.");
+      }
+    } catch (err) {
+      setErrorMsg("An unexpected error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -74,7 +95,7 @@ export default function ContactSection() {
                 </div>
                 <div className={styles.infoText}>
                   <span className={styles.infoLabel}>Email Support</span>
-                  <a href="mailto:support@leka.io" className={styles.infoVal}>support@leka.io</a>
+                  <a href="mailto:official.gamanext@gmail.com" className={styles.infoVal}>official.gamanext@gmail.com</a>
                 </div>
               </div>
 
@@ -84,7 +105,7 @@ export default function ContactSection() {
                 </div>
                 <div className={styles.infoText}>
                   <span className={styles.infoLabel}>Office Location</span>
-                  <span className={styles.infoVal}>Hyderabad, Telangana, India</span>
+                  <span className={styles.infoVal}>Chandramouli nagar, opp to nippo factory, Nellore, Andhra Pradesh, India</span>
                 </div>
               </div>
             </div>
@@ -93,6 +114,12 @@ export default function ContactSection() {
           {/* Right Column: Contact/Booking Form */}
           <div className={styles.formCard}>
             <form onSubmit={handleSubmit} className={styles.form}>
+              {errorMsg && (
+                <div style={{ color: "#d63031", fontSize: "0.85rem", fontWeight: 600, padding: "0.5rem", textAlign: "center" }}>
+                  {errorMsg}
+                </div>
+              )}
+
               <div className={styles.formRow}>
                 <div className={styles.inputGroup}>
                   <label htmlFor="name" className={styles.label}>Full Name</label>
@@ -116,7 +143,7 @@ export default function ContactSection() {
                     value={formData.phone}
                     onChange={handleChange}
                     className={styles.input}
-                    placeholder="Enter phone number"
+                    placeholder="e.g. 6281288314"
                     required
                   />
                 </div>
@@ -172,9 +199,18 @@ export default function ContactSection() {
                 />
               </div>
 
-              <button type="submit" className={styles.submitBtn}>
-                <span>Send Message / Book Demo</span>
-                <Send size={16} />
+              <button type="submit" className={styles.submitBtn} disabled={loading}>
+                {loading ? (
+                  <>
+                    <span>Sending...</span>
+                    <Loader2 size={16} className="animate-spin" />
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message / Book Demo</span>
+                    <Send size={16} />
+                  </>
+                )}
               </button>
 
               {submitted && (

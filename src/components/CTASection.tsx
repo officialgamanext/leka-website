@@ -3,9 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useDemoModal } from "@/components/DemoModalContext";
 import styles from "./CTASection.module.css";
 
 export default function CTASection() {
+  const { openModal } = useDemoModal();
   return (
     <section className={styles.section}>
       <div className="container">
@@ -19,7 +21,7 @@ export default function CTASection() {
               Join thousands of businesses that trust LEKA for their billing, stock tracking, and management needs. Get started today with a free demo customized for your industry.
             </p>
             <div className={styles.actions}>
-              <Link href="#contact" className={styles.demoBtn}>
+              <Link href="#" onClick={(e) => { e.preventDefault(); openModal(); }} className={styles.demoBtn}>
                 <span>Book a Demo</span>
                 <ArrowRight size={18} />
               </Link>

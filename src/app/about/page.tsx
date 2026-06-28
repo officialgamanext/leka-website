@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Star, Target, Eye, Award, Users, LayoutGrid, Cloud, Clock, Lightbulb, Shield, User, TrendingUp, Heart, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useDemoModal } from "@/components/DemoModalContext";
 import styles from "./AboutPage.module.css";
 
 // Inline Custom SVGs for Social Icons (since brand icons are deprecated in Lucide v1.x)
@@ -29,6 +32,7 @@ const MailIcon = () => (
 );
 
 export default function AboutPage() {
+  const { openModal } = useDemoModal();
   const coreValues = [
     {
       title: "Innovation",
@@ -336,7 +340,7 @@ export default function AboutPage() {
                 Join thousands of businesses that trust LEKA for their billing and management needs.
               </p>
               <div className={styles.bannerActions}>
-                <Link href="/contact" className={styles.demoBtn}>
+                <Link href="#" onClick={(e) => { e.preventDefault(); openModal(); }} className={styles.demoBtn}>
                   <span>Book a Demo</span>
                   <ArrowRight size={18} />
                 </Link>
