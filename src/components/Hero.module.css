@@ -604,13 +604,15 @@
 
 @media (max-width: 768px) {
   .title {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+    line-height: 1.25;
   }
   
   .actions {
     flex-direction: column;
     width: 100%;
     gap: 0.75rem;
+    margin-bottom: 2.5rem;
   }
   
   .actions a, .actions button {
@@ -618,8 +620,20 @@
     justify-content: center;
   }
   
+  .valueRow {
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  
+  .valueCard {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  
   .visual {
-    height: 300px;
+    height: auto;
+    padding: 1rem 0;
+    margin-top: 1rem;
   }
   
   .printer, .mobileMocks {
@@ -628,5 +642,23 @@
   
   .laptopFrame {
     width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.85rem;
+  }
+  
+  .description {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+  
+  .valueCard {
+    width: 100%;
+    justify-content: center;
   }
 }
